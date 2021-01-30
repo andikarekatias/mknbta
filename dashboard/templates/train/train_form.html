@@ -1,0 +1,9 @@
+{% extends 'inc/main.html' %}
+{% block content %}
+<form action="" method="POST">
+    {% csrf_token %}
+    {{ form.category }}
+    {{ form.post }}
+    <input type="submit" value="Edit Data" name="submit" class="w3-btn w3-block w3-red w3-padding w3-margin-top">
+</form>
+{% endblock %}

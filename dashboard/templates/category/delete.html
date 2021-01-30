@@ -1,0 +1,13 @@
+{% extends 'inc/main.html' %}
+    {% block content %}
+    <div class="w3-panel w3-red">
+        <h3 class="w3-center"><i class="fa fa-exclamation-triangle fa-5x" aria-hidden="true"></i></h3>
+        <p>Apakah kamu yakin mau menghapus kategori {{ name }} ?</p>
+
+        <form action="{% url 'delete_cat' name.id %}" method="POST" class="w3-center w3-padding">
+            {% csrf_token %}
+            <a href="{% url 'category' %}" class="w3-btn w3-white">Tidak</a>
+            <input type="submit" name="Confirm" class="w3-btn w3-green" value="Ya">
+        </form>
+    </div> 
+    {% endblock %}

@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href="{% static "css/w3.css" %}">
+    <title>{{ mk_page_name }}</title>
+</head>
+<body class="w3-light-grey">
+    {% include 'inc/navbar.html' %}
+
+    <div class="w3-main" style="margin-left:310px;margin-top:43px;margin-right: 10px;">
+        <header class="w3-container" style="padding-top:22px">
+          <h5 class="w3-text-dark-gray"><i class="fa fa-dashboard"></i> {{ mk_page_name }}</h5>
+        </header>
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+<script src="{% static "js/main.js" %}"></script>
+</body>
+</html>

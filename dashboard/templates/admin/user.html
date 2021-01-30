@@ -1,0 +1,24 @@
+{% extends 'inc/main.html' %}
+    {% block content %}
+    <table class="w3-table-all">
+        <thead>
+            <tr class="w3-red w3-hover-light-grey">
+              <th>Last Login</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Aksi</th>
+            </tr>
+        </thead>
+        {% for u in users %}
+        <tr class="w3-hover-red">
+            <td>{{u.last_login}}</td>
+            <td>{{u.username}}</td>
+            <td>{{u.email}}</td>
+            <td><a href="{% url 'edit_user' u.id %}" class="w3-btn w3-blue"><i class="fa fa-pencil" aria-hidden="true"></i></a> <a href="{% url 'delete_user' u.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="4" class="w3-center"><a href="{% url 'register' %}" class="w3-button w3-block w3-hover-red">Tambah Pengguna</a></td>
+        </tr>
+    </table>
+    {% endblock %}

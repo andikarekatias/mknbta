@@ -1,0 +1,52 @@
+{% extends 'inc/main.html' %}
+{% block content %}
+<div class="w3-container">
+    <h2>Data Train</h2>
+    {% for message in messages %}
+        <div class="w3-panel w3-green w3-display-container">
+            <span onclick="this.parentElement.style.display='none'" class="w3-button w3-large w3-display-topright">&times;</span>
+            <p class="">{{message}}</p>
+        </div>
+    {% endfor %}
+    <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
+        <tr>
+            <th>No</th>
+            <th>Category</th>
+            <th>Post</th>
+            <th>Aksi</th>
+        </tr>
+        {% for mt in mk_train %}
+        <tr class="w3-hover-red">
+            <td>{{ forloop.counter }}</td>
+            <td>{{ mt.category }}</td>
+            <td>{{ mt.post|truncatechars:50 }}</td>
+            <td class="w3-right"><a href="{% url 'edit_train' mt.id %}" class="w3-btn w3-blue"><i class="fa fa-pencil" aria-hidden="true"></i></a> <a href="{% url 'delete_train' mt.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="4" class="w3-center"><button onclick="document.getElementById('ta01').style.display='block'" class="w3-button w3-block w3-hover-green">Tambah Data</button></td>
+        </tr>
+    </table>
+    <!-- Tambah modal -->
+    <div id="ta01" class="w3-modal">
+        <div class="w3-modal-content w3-card-4 w3-animate-opacity">
+          <header class="w3-container w3-red w3-center"> 
+            <span onclick="document.getElementById('ta01').style.display='none'" 
+            class="w3-button w3-display-topright">&times;</span>
+            <h2>Tambah Data Train</h2>
+          </header>
+          <div class="w3-container w3-padding">
+            <form action="" method="POST">
+                {% csrf_token %}
+                {{ form.category }}
+                {{ form.post }}
+                <input type="submit" value="Tambah Data" name="submit" class="w3-btn w3-block w3-green w3-padding w3-margin-top">
+            </form>
+          </div>
+          <footer class="w3-container w3-red">
+              
+          </footer>
+        </div>
+    </div>
+</div>
+{% endblock %}

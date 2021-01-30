@@ -1,0 +1,28 @@
+{% extends 'inc/main.html' %}
+    {% block content %}
+        {% for message in messages %}
+            <div class="w3-panel w3-green w3-display-container">
+                <span onclick="this.parentElement.style.display='none'" class="w3-button w3-large w3-display-topright">&times;</span>
+                <p class="">{{message}}</p>
+            </div>
+        {% endfor %}
+        <table class="w3-table-all">
+            <thead>
+                <tr class="w3-red w3-hover-light-grey">
+                <th>Pos</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+                </tr>
+            </thead>
+            {% for p in posts %}
+            <tr class="w3-hover-red">
+                <td><a href="{% url 'post' p.id %}" style="text-decoration: none;">{{p.post|truncatechars:50 }}</a></td>
+                <td>{{p.date_created|date:"d F Y" }}</td>
+                <td><a href="{% url 'delete_post' p.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="4" class="w3-center"><a href="{% url 'add_post' %}" class="w3-button w3-block w3-hover-red">Tambah Pos</a></td>
+            </tr>
+        </table>
+    {% endblock %}

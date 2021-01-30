@@ -1,0 +1,65 @@
+{% extends 'inc/main.html' %}
+    {% block content %}
+    <div class="w3-container w3-padding w3-row"> 
+      <button onclick="document.getElementById('ta01').style.display='block'" class="w3-btn w3-quarter w3-green"><i class="fa fa-plus-circle" aria-hidden="true"></i></button>
+      <form action="" method="GET">
+        {{ catFilter.form }}
+        <button type="submit" class="w3-button w3-blue w3-quarter"><i class="fa fa-search" aria-hidden="true"></i></button>
+      </form>
+    </div>
+    <table class="w3-table-all w3-border">
+        {% for message in messages %}
+            <div class="w3-panel w3-green w3-display-container">
+                <span onclick="this.parentElement.style.display='none'" class="w3-button w3-large w3-display-topright">&times;</span>
+                <p class="">{{message}}</p>
+            </div>
+        {% endfor %}
+        <thead>
+            <tr class="w3-red w3-hover-light-grey">
+              <th>No</th>
+              <th class="w3-center">Kategori</th>
+              {% if request.user.is_staff %}
+              <td class="w3-right">Aksi</td>
+              {% endif %}
+            </tr>
+        </thead>
+        {% for c in category %}
+        <tr class="w3-hover-red">
+            <td>{{ forloop.counter }}</td>
+            <td class="w3-center">{{ c.name }}</td>
+            {% if request.user.is_staff %}
+            <td class="w3-right"><a href="{% url 'edit_cat' c.id %}" class="w3-btn w3-blue"><i class="fa fa-pencil" aria-hidden="true"></i></a> <a href="{% url 'delete_cat' c.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+        {% if request.user.is_staff %}
+        <tr>
+            <td colspan="4" class="w3-center"><button onclick="document.getElementById('ta01').style.display='block'" class="w3-button w3-block w3-hover-red">Tambah Kategori</button></td>
+        </tr>
+        {% endif %}
+    </table>
+    <!-- Tambah modal -->
+    <div id="ta01" class="w3-modal">
+        <div class="w3-modal-content w3-card-4 w3-animate-opacity">
+          <header class="w3-container w3-red w3-center"> 
+            <span onclick="document.getElementById('ta01').style.display='none'" 
+            class="w3-button w3-display-topright">&times;</span>
+            <h2>Tambah Kategori</h2>
+          </header>
+          <div class="w3-container w3-padding">
+            {% if request.user.is_staff %}
+            <form action="" method="POST">
+                {% csrf_token %}
+                {{ form.name }}
+                <input type="submit" value="Tambah Kategory" name="submit" class="w3-btn w3-block w3-red w3-padding w3-margin-top">
+            </form>
+            {% else %}
+            <p>Hanya administrator yang bisa menambahkan kategori</p>
+            {% endif %}
+          </div>
+          <footer class="w3-container w3-red">
+              
+          </footer>
+        </div>
+      </div>
+    {% endblock %}

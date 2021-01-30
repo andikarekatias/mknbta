@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href="{% static "css/w3.css" %}">
+    <title>Masuk</title>
+    
+    <style>
+        body, html {height: 100%}
+        .bgimg {
+          background-image: url('{% static "img/pexels-stephan-seeber-1261728.jpg" %}');
+          min-height: 100%;
+          background-position: center;
+          background-size: cover;
+        }
+        input{
+            background-color:transparent;
+            font-weight:bold;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="bgimg w3-display-container w3-text-white">
+        <div class="w3-display-topright w3-container w3-hover-shadow w3-padding">
+            <!-- <img class="ta-logo " src="https://static.mediakepri.co.id/assets/img/LogoMediaKepri.png" alt="logo"> -->
+        </div>
+        <div class="w3-display-middle w3-hover-shadow">
+            {% for message in messages %}
+            <div class="w3-panel w3-red w3-display-container">
+                <span onclick="this.parentElement.style.display='none'" class="w3-button w3-large w3-display-topright">&times;</span>
+                <p class="">{{message}}</p>
+            </div>
+            {% endfor %}
+            <form method="POST" action="" class="w3-container w3-center">
+                {% csrf_token %}
+                <h2 class="w3-opacity-off">Login</h2>
+                <div class="w3-row w3-section">
+                    <div class="w3-col" style="width:50px"><i class="w3-xxlarge fa fa-user"></i></div>
+                    <div class="w3-rest">
+                        <input class="w3-input w3-animate-input" type="text" style="width:60%" placeholder="username" name="username">
+                    </div>
+                </div>
+                <div class="w3-row w3-section">
+                    <div class="w3-col" style="width:50px"><i class="w3-xxlarge fa fa-key"></i></div>
+                    <div class="w3-rest">
+                        <input class="w3-input w3-animate-input" type="password" style="width:60%" placeholder="password" name="password">
+                    </div>
+                </div>
+                <input type="submit" class="w3-button w3-hover-white">
+            </form>
+        </div>
+    </div>
+</body>
+</html>
