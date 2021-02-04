@@ -9,30 +9,61 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 
+
 from .forms import UserForm, CategoryForm, PostForm, TrainForm, TestForm
 from .models import Category, Posts, GnbResult, MkTest, MkTrain
 from .filters import CatFilter
 from .decorators import unauthenticated_user, allowed_users
 
-import pandas as pd
-import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import GaussianNB
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfTransformer
+
 
 # Create your views here.
 User = get_user_model()
 
 @login_required(login_url='login')
 def gnbClassification(request):
+    #Load data
     categories = Category.objects.all()
-    mknbta_train = MkTrain.objects.all()
+    mknbta_train = MkTrain.objects.values('category','post')
     mknbta_test = MkTest.objects.all()
+    mk_train_keys = mknbta_train.first().keys()
+    #mknbta_train_str = str(mknbta_train)
+    #mknbta_test_str = str(mknbta_train)
+
+    #word count
+    count_vect = CountVectorizer(encoding = 'ISO-8859-1',lowercase = False)
+    mknbta_train = str(mknbta_train)
+    mknbta_train = [mknbta_train]
+    X_train_tf = count_vect.fit_transform(mknbta_train)
+    mk_tf_shape = X_train_tf.shape
+
+    # #TF IDF
+    # tfidf_transformer = TfidfTransformer()
+    # X_train_tfidf = tfidf_transformer.fit_transform(X_train_tf)
+    # mk_tfidf_shape = X_train_tfidf.shape
+
+    #Naive Bayes Classifier
+    # clf = MultinomialNB().fit(X_train_tfidf, mknbta_train.category
+
+    # text_new = ['jembatan barelang adalah ikon kota batam', 'kepanjangan barelang adalah batam rempang galang']
+    # X_new_counts = count_vect.transform(text_new)
+    # X_new_tfidf = tfidf_transformer.transform(X_new_counts)
+    # predicted = clf.predict(X_new_tfidf)
+
 
     context = {
         "mk_page_name" : "Klasifikasi",
         'cat' : categories,
         'mk_train' : mknbta_train,
         'mk_test' : mknbta_test,
+        'mk_tf_shape' : mk_tf_shape,
+        # 'mk_tfidf_shape' : mk_tfidf_shape,
+        'mk_train_keys' : mk_train_keys,
+        # 'predicted' : predicted,
+
     }
     return render(request, 'dashboard/gnbc.html', context)
 

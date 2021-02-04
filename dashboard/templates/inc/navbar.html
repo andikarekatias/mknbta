@@ -20,6 +20,15 @@
       <p class="w3-bar-item"><i class="fa fa-calendar" aria-hidden="true"></i> {% now "d F Y" %} <i class="fa fa-clock-o" aria-hidden="true"></i> {% now "H:i" %} <br> 
       <i class="fa fa-user"></i> Masuk sebagai {{ request.user }}</p>
       <a href="{% url 'index' %}" class="w3-bar-item w3-button w3-padding {% if request.path == index  %} w3-light-grey {% endif %}"><i class="fa fa-home" aria-hidden="true"></i>  Dashboard</a>
+      <a href="{% url 'category' %}" class="w3-bar-item w3-button w3-padding {% if request.path == category  %} w3-light-grey {% endif %}"><i class="fa fa-list" aria-hidden="true"></i>  Category</a>
+      <a href="{% url 'klasifikasi' %}" class="w3-bar-item w3-button w3-padding {% if request.path == klasifikasi  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Klasifikasi</a>
+      <div class="w3-dropdown-hover">
+        <button class="w3-button {% if request.path == data_train or request.path == data_test  %} w3-light-grey {% endif %}"><i class="fa fa-database fa-fw"></i> Data <i class="fa fa-caret-down"></i></button>
+        <div class="w3-dropdown-content w3-bar-block">
+          <a href="{% url 'data_train' %}" class="w3-bar-item w3-button w3-padding"><i class="fa fa-file-o" aria-hidden="true"></i>  Data Train</a>
+          <a href="{% url 'data_test' %}" class="w3-bar-item w3-button w3-padding"><i class="fa fa-file-o" aria-hidden="true"></i>  Data Test</a>
+        </div>
+      </div>
       {% if request.user.is_staff %}
       <div class="w3-dropdown-hover">
         <button class="w3-button {% if request.path == user or request.path == register  %} w3-light-grey {% endif %}"><i class="fa fa-users fa-fw"></i> Pengguna <i class="fa fa-caret-down"></i></button>
@@ -29,15 +38,6 @@
         </div>
       </div>
       {% endif %}
-      <a href="{% url 'category' %}" class="w3-bar-item w3-button w3-padding {% if request.path == category  %} w3-light-grey {% endif %}"><i class="fa fa-list" aria-hidden="true"></i>  Category</a>
-      <div class="w3-dropdown-hover">
-        <button class="w3-button {% if request.path == data_train or request.path == data_test  %} w3-light-grey {% endif %}"><i class="fa fa-database fa-fw"></i> Data <i class="fa fa-caret-down"></i></button>
-        <div class="w3-dropdown-content w3-bar-block">
-          <a href="{% url 'data_train' %}" class="w3-bar-item w3-button w3-padding"><i class="fa fa-file-o" aria-hidden="true"></i>  Data Train</a>
-          <a href="{% url 'data_test' %}" class="w3-bar-item w3-button w3-padding"><i class="fa fa-file-o" aria-hidden="true"></i>  Data Test</a>
-        </div>
-      </div>
-      <a href="{% url 'klasifikasi' %}" class="w3-bar-item w3-button w3-padding {% if request.path == klasifikasi  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Klasifikasi</a>
     </div>
   </nav>
 
