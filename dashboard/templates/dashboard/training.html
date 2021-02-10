@@ -9,9 +9,12 @@
       
       <div id="Training" class="w3-container w3-border tab">
         <ul class="w3-ul w3-hoverable">
-          <li>Word Count Data Train : {{ mk_train_wc_shape }}</li>
-          <li class="w3-tooltip">TF IDF <span class="w3-text w3-tag w3-animate-opacity w3-green">Term Frequency(TF) Inverse Document Frequency(IDF)</span> Data Train : {{ mk_train_tfidf_shape }}</li>
-          <li>{{ predicted }}</li>
+          <li>Word Count : {{ mk_test_wc_shape }}</li>
+          <li class="w3-tooltip">TF IDF <span class="w3-text w3-tag w3-animate-opacity w3-green">Term Frequency(TF) Inverse Document Frequency(IDF)</span> : {{ mk_test_tfidf_shape }}</li>
+          <li>Predicted : {{ predicted }}</li>
+          <li>Accuracy : {{ mk_accuracy }}</li>
+          <li><pre>{{mk_metrics}}</pre></li>
+          <li><pre>{{ mk_mtrics_confusion }}</pre></li>
         </ul>
       </div>
 
@@ -36,6 +39,7 @@
 
       <div id="Test" class="w3-container w3-border tab" style="display:none">
         <h2>Data Test</h2>
+        <p class="w3-tiny">* Klik untuk menampilkan data</p>
         <ul class="w3-ul w3-hoverable">
           <li>{{ mk_test_keys }}</li>
           <li onclick="myShowHide('mshTestData')">*Data :<p id="mshTestData" class="w3-hide">{{ mk_test_data }}</p></li>

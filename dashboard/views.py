@@ -8,7 +8,6 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
-from django.templatetags.static import static
 
 
 from .forms import UserForm, CategoryForm, PostForm, TrainForm, TestForm
@@ -20,6 +19,9 @@ import sklearn.datasets as skd
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.feature_extraction.text import TfidfTransformer
 from sklearn.naive_bayes import MultinomialNB
+from sklearn import metrics
+from sklearn.metrics import accuracy_score
+
 
 
 # Create your views here.
@@ -47,24 +49,30 @@ def trainingPage(request):
     mk_train_descr = mknbta_train['DESCR']
     mk_test_descr = mknbta_test['DESCR']
 
-    #word count
+    #Step 1 word count train data
     count_vect = CountVectorizer()
     X_train_tf = count_vect.fit_transform(mknbta_train.data)
     mk_train_wc_shape = X_train_tf.shape
 
-    #TF IDF
+    #Step 2 TF IDF data train
     tfidf_transformer = TfidfTransformer()
     X_train_tfidf = tfidf_transformer.fit_transform(X_train_tf)
     mk_train_tfidf_shape = X_train_tfidf.shape
 
+    #Step 3 word count and TF IDF data test
+    X_test_tf = count_vect.transform(mknbta_test.data)
+    mk_test_wc_shape = X_test_tf.shape
+    X_test_tfidf = tfidf_transformer.transform(X_test_tf)
+    mk_test_tfidf_shape = X_test_tfidf.shape
+
+
     #Naive Bayes Classifier
     clf = MultinomialNB().fit(X_train_tfidf, mknbta_train.target)
+    predicted = clf.predict(X_test_tfidf)
 
-    text_new = ['jembatan barelang adalah ikon kota batam']
-    X_new_counts = count_vect.transform(text_new)
-    X_new_tfidf = tfidf_transformer.transform(X_new_counts)
-    predicted = clf.predict(X_new_tfidf)
-
+    mk_accuracy = accuracy_score(mknbta_test.target, predicted)
+    mk_metrics = metrics.classification_report(mknbta_test.target, predicted, target_names=mknbta_test.target_names)
+    mk_mtrics_confusion = metrics.confusion_matrix(mknbta_test.target, predicted)
 
     context = {
         "mk_page_name" : "Training",
@@ -84,10 +92,15 @@ def trainingPage(request):
         'mk_train_target' : mk_train_target,
         'mk_test_target' : mk_test_target,
         'mk_train_wc_shape' : mk_train_wc_shape,
+        'mk_test_wc_shape' : mk_test_wc_shape,
         'mk_train_tfidf_shape' : mk_train_tfidf_shape,
+        'mk_test_tfidf_shape' : mk_test_tfidf_shape,
         'mk_train_descr' : mk_train_descr,
         'mk_test_descr' : mk_test_descr,
         'predicted' : predicted,
+        'mk_accuracy' : mk_accuracy,
+        'mk_metrics' : mk_metrics,
+        'mk_mtrics_confusion' : mk_mtrics_confusion,
 
     }
     return render(request, 'dashboard/training.html', context)
