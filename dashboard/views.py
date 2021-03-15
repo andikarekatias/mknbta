@@ -215,13 +215,3 @@ def classificationPage(request):
 
     }
     return render(request, 'dashboard/classification.html', context)
-
-@login_required(login_url='login')
-def trainPage(request):
-    s = StaticFilesStorage()
-    f = list(get_files(s, location='data\\train'))
-    context = {
-        "mk_page_name" : "Data Train", 
-        "flist" : f,
-        }
-    return render(request, 'train/index.html', context)
