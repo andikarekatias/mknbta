@@ -11,21 +11,21 @@
     <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
         <tr>
             <th>No</th>
-            <th>Category</th>
-            <th>Post</th>
+            <th>Data</th>
             <th>Aksi</th>
         </tr>
-        {% for mt in mk_train %}
+        {% for file in flist %}
         <tr class="w3-hover-red">
             <td>{{ forloop.counter }}</td>
-            <td>{{ mt.category }}</td>
-            <td>{{ mt.post|truncatechars:50 }}</td>
-            <td class="w3-right"><a href="{% url 'edit_train' mt.id %}" class="w3-btn w3-blue"><i class="fa fa-pencil" aria-hidden="true"></i></a> <a href="{% url 'delete_train' mt.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+            <td>{{ file }}</td>
+            <td class="w3-right"><a href="#" class="w3-btn w3-blue"><i class="fa fa-pencil" aria-hidden="true"></i></a> <a href="#" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
         </tr>
         {% endfor %}
         <tr>
             <td colspan="4" class="w3-center"><button onclick="document.getElementById('ta01').style.display='block'" class="w3-button w3-block w3-hover-green">Tambah Data</button></td>
         </tr>
+        
+        
     </table>
     <!-- Tambah modal -->
     <div id="ta01" class="w3-modal">

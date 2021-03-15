@@ -1,0 +1,11 @@
+html,body,h1,h2,h3,h4,h5 {
+    font-family: "Raleway", sans-serif
+}
+.ta-merah{
+    color: white !important;
+    background-color: #EC1313 !important;
+}
+.ta-logo{
+    width: auto;
+    height: 25px;
+}
