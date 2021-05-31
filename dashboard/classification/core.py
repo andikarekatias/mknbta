@@ -1,0 +1,81 @@
+# library
+import pandas as pd
+import string
+import pickle
+import numpy as np
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfTransformer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+from nltk.corpus import stopwords
+from string import digits
+from sklearn import metrics
+from sklearn.metrics import accuracy_score
+
+news_data = pd.read_csv("staticfiles/data/mk_dataset.csv") # read data
+del news_data['Unnamed: 0'] # delete number of news rows
+# count_news_data = (len(news_data)) # returns the number of items in an object
+news_data=news_data[~news_data['post_content'].duplicated()] # remove the duplicate using duplicated() function
+news_data=news_data.reset_index(drop=True)
+new_count_news_data = (len(news_data))
+post_content = news_data.post_content
+new_sentence = [word.lower() for word in post_content] # lower case process using lower() function
+string.punctuation
+new_sentences = []
+
+for words in new_sentence:
+    for punctuation in string.punctuation:
+        words = words.replace(punctuation, "") # remove punctuation
+    for number in '1234567890':
+        words = words.replace(number, "") # remove number
+    new_sentences.append(words)
+
+# get Vector Count
+count_vect = CountVectorizer(stop_words=stopwords.words('indonesian'))
+X_train_counts = count_vect.fit_transform(news_data.post_content)
+
+# save word vector
+pickle.dump(count_vect.vocabulary_, open("staticfiles/data/count_vector.pkl","wb"))
+
+# transform word vector to tfidf
+tfidf_transformer = TfidfTransformer()
+X_train_tfidf = tfidf_transformer.fit_transform(X_train_counts)
+
+#save tfidf
+pickle.dump(tfidf_transformer, open("staticfiles/data/tfidf.pkl", "wb"))
+
+clf = MultinomialNB()
+X_train, X_test, y_train, y_test = train_test_split(X_train_tfidf, news_data.ref_id, test_size=0.25, random_state=0) # use 0.50% of data for test
+clf.fit(X_train_tfidf, news_data.ref_id)
+
+#save model
+pickle.dump(clf, open("staticfiles/data/nb_model.pkl", "wb"))
+
+predicted = clf.predict(X_test)
+result_nb = pd.DataFrame( {'true_ref_id': y_test, 'predicted_ref_id': predicted} ) # compare the actual category and prediction category
+result_nb.to_csv('staticfiles/data/result_nb.csv', sep = ',') # save the result to the file csv
+
+def classification(input_text):
+    category_list = ["teknologi", "pariwisata", "hiburan", "olahraga", "internasional"]
+    docs_news = input_text
+    docs_news = [docs_news]
+    
+    #load model
+    load_vect = CountVectorizer(vocabulary=pickle.load(open("staticfiles/data/count_vector.pkl", "rb")))
+    load_tfidf = pickle.load(open("staticfiles/data/tfidf.pkl", "rb"))
+    load_model_nb = pickle.load(open("staticfiles/data/nb_model.pkl", "rb"))
+
+    X_new_counts = load_vect.transform(docs_news)
+    X_new_tfidf = load_tfidf.transform(X_new_counts)
+    predicted_nb = load_model_nb.predict(X_new_tfidf)
+
+    return category_list[predicted_nb[0]]
+
+def report_cf():
+    confusion_matrix = metrics.confusion_matrix(y_test, predicted)
+    return confusion_matrix
+
+def report_acc():
+    y_pred = clf.predict(X_test)
+    accuracy = accuracy_score(y_test, y_pred) * 100
+    return accuracy

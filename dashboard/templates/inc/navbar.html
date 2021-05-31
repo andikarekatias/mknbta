@@ -1,6 +1,7 @@
 {% url 'register' as register %}
 {% url 'user' as user %}
 {% url 'classification' as classification %}
+{% url 'report' as report %}
 <!-- Top container -->
 <div class="w3-bar w3-top w3-white w3-large" style="z-index:4">
     <button class="w3-bar-item w3-button w3-hide-large w3-hover-none w3-hover-text-light-grey" onclick="w3_open();"><i class="fa fa-bars"></i></button>
@@ -18,6 +19,7 @@
       <i class="fa fa-user"></i> Masuk sebagai {{ request.user }}</p>
       <a href="{% url 'index' %}" class="w3-bar-item w3-button w3-padding {% if request.path == index  %} w3-light-grey {% endif %}"><i class="fa fa-home" aria-hidden="true"></i>  Dashboard</a>
       <a href="{% url 'classification' %}" class="w3-bar-item w3-button w3-padding {% if request.path == classification  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Klasifikasi</a>
+      <a href="{% url 'report' %}" class="w3-bar-item w3-button w3-padding {% if request.path == report  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Report</a>
       {% if request.user.is_staff %}
       <div class="w3-dropdown-hover">
         <button class="w3-button {% if request.path == user or request.path == register  %} w3-light-grey {% endif %}"><i class="fa fa-users fa-fw"></i> Pengguna <i class="fa fa-caret-down"></i></button>
