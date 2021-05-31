@@ -46,10 +46,18 @@
       </div>
       {% endif %}
       <div class="w3-half">
-        <div class="w3-container w3-teal w3-padding-16">
-          
+        <div class="w3-container w3-green w3-padding-16">
+        <div class="w3-left"><i class="fa fa-book w3-xxxlarge"></i></div>
+          <div class="w3-right">
+            <h3>Report</h3>
+          </div>
         </div>
-        
+        <div class="w3-container w3-border">
+          <p>Jumlah dataset : {{ new_count_news_data }}</p>
+          <p>Confusion Metrics : <pre>{{ rep_cf }}</pre></p>
+          <p>Akurasi : {{ rep_acc }}</p>
+          <a href="{% url 'report' %}" class="w3-btn w3-green w3-block w3-margin-bottom"><i class="fa fa-book" aria-hidden="true"></i> Report</a>
+        </div>
       </div>
     </div>
   

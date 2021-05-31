@@ -4,9 +4,23 @@
         <div id="Report" class="w3-container">
             <h2>Report</h2>
             <ul class="w3-ul w3-hoverable">
-            <li>Jumlah data : {{ new_count_news_data }}</li>
+            <li>Jumlah dataset : {{ new_count_news_data }}</li>
             <li>Confusion Metrics : <pre>{{ rep_cf }}</pre></li>
             <li>Akurasi : {{ rep_acc }}</li>
+            <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
+                <tr>
+                  <th>No</th>
+                  <th>Konten</th>
+                  <th>Kategori</th>
+                </tr>
+                {% for r in report %}
+                <tr class="w3-hover-green">
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ r.content }}</td>
+                  <td>{{ r.category }}</td>
+                </tr>
+                {% endfor %}
+              </table>
             </ul>
         </div>      
     </div>

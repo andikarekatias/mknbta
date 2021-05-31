@@ -7,8 +7,13 @@
             <form action="" method="POST">
               {% csrf_token %}
               <textarea name="input_text" id="post" cols="30" rows="10" class="w3-input w3-margin-bottom"></textarea>
-              <button type="submit" class="w3-btn w3-blue w3-block w3-margin-bottom">Check</button>
-              <p class="hasil">{{ hasil }}</p>
+              <button type="submit" class="w3-btn w3-blue w3-block w3-margin-bottom">Submit</button>
+              {% if hasil %}
+              <div class="w3-panel w3-pale-green w3-bottombar w3-border-green w3-border">
+                <p class="hasil">Konten berita di atas masuk kedalam kategori {{ hasil }}</p>
+                <a href="{% url 'report' %}"><i class="fa fa-book" aria-hidden="true"></i> Report</a>
+              </div>
+              {% endif %}
             </form>
           </div>    
       </div>  

@@ -8,16 +8,14 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
-from django.core.files import File
 from django.templatetags.static import static
 from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.contrib.staticfiles.utils import get_files
 from pandas.io.formats.format import Datetime64Formatter
 
 
-from .forms import UserForm, CategoryForm, PostForm, TrainForm, TestForm
-from .models import Category, Posts, GnbResult, MkTest, MkTrain
-from .filters import CatFilter
+from .forms import UserForm
+from .models import Category, Report
 from .decorators import unauthenticated_user, allowed_users
 
 from dashboard.classification import core
@@ -40,7 +38,10 @@ def index(request):
         'category' : category,
         "mk_page_name" : "Dashboard",
         'total_users' : total_users,
-        'total_cat' : total_cat
+        'total_cat' : total_cat,
+        "new_count_news_data" : core.new_count_news_data,
+        "rep_cf" : core.report_cf(),
+        "rep_acc" : core.report_acc(),
         }
     return render(request, 'dashboard/index.html', context)
 
@@ -151,6 +152,7 @@ def classificationPage(request):
 
 @login_required(login_url='login')
 def reportPage(request):
+    report = Report.objects.all()
     context = {
         "mk_page_name" : "Report",
         "news_data" : core.news_data,
@@ -160,5 +162,6 @@ def reportPage(request):
         "X_train_tfidf" : core.X_train_tfidf,
         "rep_cf" : core.report_cf(),
         "rep_acc" : core.report_acc(),
+        "report" : report,
     }
     return render(request, 'dashboard/report.html', context)
