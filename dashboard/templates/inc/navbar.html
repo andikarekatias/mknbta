@@ -18,7 +18,7 @@
       <p class="w3-bar-item"><i class="fa fa-calendar" aria-hidden="true"></i> {% now "d F Y" %} <i class="fa fa-clock-o" aria-hidden="true"></i> {% now "H:i" %} <br> 
       <i class="fa fa-user"></i> Masuk sebagai {{ request.user }}</p>
       <a href="{% url 'index' %}" class="w3-bar-item w3-button w3-padding {% if request.path == index  %} w3-light-grey {% endif %}"><i class="fa fa-home" aria-hidden="true"></i>  Dashboard</a>
-      <a href="{% url 'classification' %}" class="w3-bar-item w3-button w3-padding {% if request.path == classification  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Klasifikasi</a>
+      <a href="{% url 'classification' %}" class="w3-bar-item w3-button w3-padding {% if request.path == classification  %} w3-light-grey {% endif %}"><i class="fa fa-tasks" aria-hidden="true"></i>  Klasifikasi</a>
       <a href="{% url 'report' %}" class="w3-bar-item w3-button w3-padding {% if request.path == report  %} w3-light-grey {% endif %}"><i class="fa fa-book" aria-hidden="true"></i>  Report</a>
       {% if request.user.is_staff %}
       <div class="w3-dropdown-hover">

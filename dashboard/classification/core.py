@@ -11,6 +11,7 @@ from nltk.corpus import stopwords
 from string import digits
 from sklearn import metrics
 from sklearn.metrics import accuracy_score
+from dashboard.models import Report
 
 news_data = pd.read_csv("staticfiles/data/mk_dataset.csv") # read data
 del news_data['Unnamed: 0'] # delete number of news rows
@@ -57,8 +58,8 @@ result_nb.to_csv('staticfiles/data/result_nb.csv', sep = ',') # save the result 
 
 def classification(input_text):
     category_list = ["teknologi", "pariwisata", "hiburan", "olahraga", "internasional"]
-    docs_news = input_text
-    docs_news = [docs_news]
+    docs_news_raw = input_text
+    docs_news = [docs_news_raw]
     
     #load model
     load_vect = CountVectorizer(vocabulary=pickle.load(open("staticfiles/data/count_vector.pkl", "rb")))
@@ -68,8 +69,13 @@ def classification(input_text):
     X_new_counts = load_vect.transform(docs_news)
     X_new_tfidf = load_tfidf.transform(X_new_counts)
     predicted_nb = load_model_nb.predict(X_new_tfidf)
+    category_report = category_list[predicted_nb[0]]
 
-    return category_list[predicted_nb[0]]
+    #save to report db
+    save_db = Report(category=category_report, content=docs_news_raw)
+    save_db.save()
+
+    return category_report
 
 def report_cf():
     confusion_matrix = metrics.confusion_matrix(y_test, predicted)

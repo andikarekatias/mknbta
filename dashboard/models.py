@@ -35,3 +35,8 @@ class MkTest(models.Model):
 
     def __str__(self):
         return self.category
+
+class Report(models.Model):
+    category = models.CharField(max_length=100)
+    content = models.TextField()
+    date_created = models.DateTimeField(auto_now_add=True)
