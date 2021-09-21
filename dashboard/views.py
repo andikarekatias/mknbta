@@ -29,6 +29,7 @@ User = get_user_model()
 def index(request):
     users = User.objects.all()
     category = Category.objects.all()
+    report = Report.objects.all()
 
     total_users = users.count()
     total_cat = category.count()
@@ -42,6 +43,8 @@ def index(request):
         "new_count_news_data" : core.new_count_news_data,
         "rep_cf" : core.report_cf(),
         "rep_acc" : core.report_acc(),
+        "rep_recall" : core.report_rcs(),
+        "report" : report,
         }
     return render(request, 'dashboard/index.html', context)
 
@@ -165,3 +168,18 @@ def reportPage(request):
         "report" : report,
     }
     return render(request, 'dashboard/report.html', context)
+
+@login_required(login_url='login')
+def deleteReport(request, pk):
+    report = Report.objects.get(id=pk)
+    if request.method == 'POST':
+        report.delete()
+        return redirect('/dashboard/report')
+
+    context = {
+        'report' : report,
+        "mk_page_name" : "Hapus Report", 
+        }
+    return render(request, 'dashboard/dreport.html', context)
+
+    

@@ -10,11 +10,12 @@ from sklearn.model_selection import train_test_split
 from nltk.corpus import stopwords
 from string import digits
 from sklearn import metrics
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, recall_score
 from dashboard.models import Report
 
+# Dataset
 news_data = pd.read_csv("staticfiles/data/mk_dataset.csv") # read data
-del news_data['Unnamed: 0'] # delete number of news rows
+del news_data['Unnamed: 0'] # menghapus kolom indeks panda
 # count_news_data = (len(news_data)) # returns the number of items in an object
 news_data=news_data[~news_data['post_content'].duplicated()] # remove the duplicate using duplicated() function
 news_data=news_data.reset_index(drop=True)
@@ -77,11 +78,18 @@ def classification(input_text):
 
     return category_report
 
+#confusion matrix
 def report_cf():
     confusion_matrix = metrics.confusion_matrix(y_test, predicted)
     return confusion_matrix
 
+# akurasi
 def report_acc():
     y_pred = clf.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred) * 100
     return accuracy
+
+def report_rcs():
+    y_pred = clf.predict(X_test)
+    rcs_score = recall_score(y_test, y_pred, average='macro')
+    return rcs_score

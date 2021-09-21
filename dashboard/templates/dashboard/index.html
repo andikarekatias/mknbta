@@ -1,5 +1,6 @@
 {% extends 'inc/main.html' %}
     {% block content %}
+    <h1 class="ta-knewave"><i class="fa fa-dashboard"></i> Dashboard</h1>
     <div class="w3-row-padding w3-margin-bottom">
       {% if request.user.is_staff %}
       <div class="w3-half">
@@ -52,10 +53,29 @@
             <h3>Report</h3>
           </div>
         </div>
-        <div class="w3-container w3-border">
+        <div class="w3-container w3-white">
+          {% if request.user.is_staff %}
           <p>Jumlah dataset : {{ new_count_news_data }}</p>
           <p>Confusion Metrics : <pre>{{ rep_cf }}</pre></p>
           <p>Akurasi : {{ rep_acc }}</p>
+          <p>{{ rep_recall }}</p>
+          {% endif %}
+          <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
+            <tr>
+              <th>No</th>
+              <th>Konten</th>
+              <th>Kategori</th>
+              <th>Aksi</th>
+            </tr>
+            {% for r in report|slice:":10" %}
+            <tr class="w3-hover">
+              <td>{{ forloop.counter }}</td>
+              <td class="w3-left-align">{{ r.content|truncatechars:10 }}</td>
+              <td class="w3-text-green">{{ r.category|upper }}</td>
+              <td><a href="{% url 'delete_report' r.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+            </tr>
+            {% endfor %}
+          </table>
           <a href="{% url 'report' %}" class="w3-btn w3-green w3-block w3-margin-bottom"><i class="fa fa-book" aria-hidden="true"></i> Report</a>
         </div>
       </div>

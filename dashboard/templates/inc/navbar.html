@@ -1,3 +1,4 @@
+{% load static %}
 {% url 'register' as register %}
 {% url 'user' as user %}
 {% url 'classification' as classification %}
@@ -5,12 +6,12 @@
 <!-- Top container -->
 <div class="w3-bar w3-top w3-white w3-large" style="z-index:4">
     <button class="w3-bar-item w3-button w3-hide-large w3-hover-none w3-hover-text-light-grey" onclick="w3_open();"><i class="fa fa-bars"></i></button>
-    <!-- <span class="w3-bar-item w3-left"><a href="{% url 'index' %}"><img class="ta-logo" src="https://static.mediakepri.co.id/assets/img/LogoMediaKepri.png" alt="logo"></a></span> -->
+    <span class="w3-bar-item w3-left"><a href="{% url 'index' %}"><img class="ta-logo" src="https://static.mediakepri.co.id/assets/img/LogoMediaKepri.png" alt="logo"></a></span>
     <a href="{% url 'logout' %}" class="w3-bar-item w3-right w3-button w3-padding"><i class="fa fa-sign-out" aria-hidden="true"></i></a>
   </div>
   
   <!-- Sidebar/menu -->
-  <nav class="w3-sidebar w3-collapse w3-animate-left w3-border-top" style="z-index:3;width:300px;" id="mySidebar">
+  <nav class="w3-sidebar w3-collapse w3-animate-left w3-border-top ta-monospace" style="z-index:3;width:300px;" id="mySidebar">
     <div class="w3-container w3-display-container">
         <a href="#" class="w3-display-topright w3-button w3-hide-large w3-border w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i></a>
     </div>

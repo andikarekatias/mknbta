@@ -1,23 +1,27 @@
 {% extends 'inc/main.html' %}
 {% block content %}
+<h1 class="ta-knewave"><i class="fa fa-book"></i> Report</h1>
     <div class="w3-row-padding w3-margin-bottom">
         <div id="Report" class="w3-container">
-            <h2>Report</h2>
             <ul class="w3-ul w3-hoverable">
+            {% if request.user.is_staff %}
             <li>Jumlah dataset : {{ new_count_news_data }}</li>
             <li>Confusion Metrics : <pre>{{ rep_cf }}</pre></li>
             <li>Akurasi : {{ rep_acc }}</li>
+            {% endif %}
             <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
                 <tr>
                   <th>No</th>
                   <th>Konten</th>
                   <th>Kategori</th>
+                  <th>Aksi</th>
                 </tr>
                 {% for r in report %}
-                <tr class="w3-hover-green">
+                <tr class="w3-hover">
                   <td>{{ forloop.counter }}</td>
-                  <td>{{ r.content }}</td>
-                  <td>{{ r.category }}</td>
+                  <td class="w3-left-align">{{ r.content|linebreaks }}</td>
+                  <td class="w3-text-green ta-knewave">{{ r.category|upper }}</td>
+                  <td><a href="{% url 'delete_report' r.id %}" class="w3-btn w3-red"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
                 </tr>
                 {% endfor %}
               </table>

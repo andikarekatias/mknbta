@@ -9,3 +9,9 @@ html,body,h1,h2,h3,h4,h5 {
     width: auto;
     height: 25px;
 }
+.ta-monospace{
+    font-family: monospace !important;
+}
+.ta-knewave{
+    font-family: Knewave !important;
+}
