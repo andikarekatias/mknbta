@@ -8,6 +8,8 @@
             <li>Jumlah dataset : {{ new_count_news_data }}</li>
             <li>Confusion Metrics : <pre>{{ rep_cf }}</pre></li>
             <li>Akurasi : {{ rep_acc }}</li>
+            <li><pre>{{ rep_cls|safe }}</pre></li>
+            <li>TFIDF<pre>{{tfidf}}</pre></li>
             {% endif %}
             <table class="w3-table-all w3-striped w3-border w3-hoverable w3-centered">
                 <tr>

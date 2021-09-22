@@ -1,6 +1,6 @@
 {% extends 'inc/main.html' %}
     {% block content %}
-    <h1 class="ta-knewave"><i class="fa fa-plus-circle"></i> Tambah Pengguna</h1>
+    <h1 class="ta-knewave"><i class="fa fa-plus-circle"></i> {{mk_page_name}}</h1>
         <form method="POST" action="" class="w3-container w3-light-grey w3-text-red w3-margin">
             {% csrf_token %}
             {% if form.errors %}

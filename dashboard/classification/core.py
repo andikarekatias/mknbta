@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from nltk.corpus import stopwords
 from string import digits
 from sklearn import metrics
-from sklearn.metrics import accuracy_score, recall_score
+from sklearn.metrics import accuracy_score, recall_score, classification_report
 from dashboard.models import Report
 
 # Dataset
@@ -32,22 +32,26 @@ for words in new_sentence:
         words = words.replace(number, "") # remove number
     new_sentences.append(words)
 
-# get Vector Count
-count_vect = CountVectorizer(stop_words=stopwords.words('indonesian'))
+# word vector - Assign a unique number to each word as: also known as "Tokenize"
+count_vect = CountVectorizer(stop_words=stopwords.words('indonesian')) #stopword kata yang di abaikan
 X_train_counts = count_vect.fit_transform(news_data.post_content)
 
 # save word vector
 pickle.dump(count_vect.vocabulary_, open("staticfiles/data/count_vector.pkl","wb"))
 
 # transform word vector to tfidf
-tfidf_transformer = TfidfTransformer()
+tfidf_transformer = TfidfTransformer(use_idf=True)
 X_train_tfidf = tfidf_transformer.fit_transform(X_train_counts)
+
+print_tfidf = pd.DataFrame(X_train_tfidf[0].T.todense(), index=count_vect.get_feature_names(),columns=["TF-IDF"])
+print_tfidf = print_tfidf.sort_values('TF-IDF', ascending=False)
+
 
 #save tfidf
 pickle.dump(tfidf_transformer, open("staticfiles/data/tfidf.pkl", "wb"))
 
 clf = MultinomialNB()
-X_train, X_test, y_train, y_test = train_test_split(X_train_tfidf, news_data.ref_id, test_size=0.25, random_state=0) # use 0.50% of data for test
+X_train, X_test, y_train, y_test = train_test_split(X_train_tfidf, news_data.ref_id, test_size=0.25, random_state=0) # use 0.25% of data for test   
 clf.fit(X_train_tfidf, news_data.ref_id)
 
 #save model
@@ -56,6 +60,7 @@ pickle.dump(clf, open("staticfiles/data/nb_model.pkl", "wb"))
 predicted = clf.predict(X_test)
 result_nb = pd.DataFrame( {'true_ref_id': y_test, 'predicted_ref_id': predicted} ) # compare the actual category and prediction category
 result_nb.to_csv('staticfiles/data/result_nb.csv', sep = ',') # save the result to the file csv
+
 
 def classification(input_text):
     category_list = ["teknologi", "pariwisata", "hiburan", "olahraga", "internasional"]
@@ -93,3 +98,8 @@ def report_rcs():
     y_pred = clf.predict(X_test)
     rcs_score = recall_score(y_test, y_pred, average='macro')
     return rcs_score
+def report_classification():
+    category_list = ["teknologi", "pariwisata", "hiburan", "olahraga", "internasional"]
+    y_pred = clf.predict(X_test)
+    report_cls = classification_report(y_test, y_pred, target_names=category_list)
+    return report_cls

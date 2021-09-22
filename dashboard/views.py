@@ -165,6 +165,9 @@ def reportPage(request):
         "X_train_tfidf" : core.X_train_tfidf,
         "rep_cf" : core.report_cf(),
         "rep_acc" : core.report_acc(),
+        "rep_cls" : core.report_classification(),
+        "tfidf" : core.print_tfidf,
+        "training" : core.result_nb,
         "report" : report,
     }
     return render(request, 'dashboard/report.html', context)
